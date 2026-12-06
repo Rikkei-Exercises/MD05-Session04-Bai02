@@ -1,0 +1,18 @@
+**1. Healthcheck**
+
+Sử dụng `healthcheck` để kiểm tra trạng thái hoạt động của PostgreSQL và Redis.
+
+- PostgreSQL sử dụng lệnh `pg_isready -U postgres -d storex`.
+- Redis sử dụng lệnh `redis-cli ping`.
+
+Khi cả hai service đạt trạng thái `healthy`, Docker Compose mới khởi động Backend thông qua cấu hình `depends_on` với `condition: service_healthy`.
+
+**2. Data Persistence**
+
+Cấu hình Docker Named Volume `postgres_data`, mount vào `/var/lib/postgresql/data` của PostgreSQL.
+
+Tiến hành tạo bảng `volume_test`, thêm một bản ghi thử nghiệm, sau đó chạy `docker compose down` và `docker compose up -d`.
+
+Kết quả truy vấn sau khi khởi động lại vẫn trả về bản ghi cũ.
+
+**Kết luận:** Đã triển khai thành công cơ chế Healthcheck, kiểm soát thứ tự khởi động service và bảo toàn dữ liệu PostgreSQL bằng Docker Named Volume.
